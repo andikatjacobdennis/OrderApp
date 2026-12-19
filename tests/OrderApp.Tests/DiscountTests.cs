@@ -16,4 +16,10 @@ public class DiscountTests
     {
         Assert.AreEqual(0m, Discount.Apply(0m));
     }
+
+    [TestMethod]
+    public void Negative_amount_is_rejected()
+    {
+        Assert.ThrowsExactly<ArgumentOutOfRangeException>(() => Discount.Apply(-100m));
+    }
 }

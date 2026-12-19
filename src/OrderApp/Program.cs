@@ -37,7 +37,17 @@ app.MapGet("/", async (IFeatureManager features) =>
         : "OrderApp");
 
 // /total?amount=100 returns the total after the discount: 90
-app.MapGet("/total", (decimal amount) => Discount.Apply(amount));
+app.MapGet("/total", (decimal amount) =>
+{
+    try
+    {
+        return Results.Ok(Discount.Apply(amount));
+    }
+    catch (ArgumentOutOfRangeException)
+    {
+        return Results.BadRequest(new { message = "The amount cannot be negative." });
+    }
+});
 
 // Which build is running here: set by the pipeline.
 app.MapGet("/version", () => builder.Configuration["APP_VERSION"] ?? "local");
